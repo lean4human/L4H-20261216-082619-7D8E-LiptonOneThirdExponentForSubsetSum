@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "integers",
+      "id": "input",
+      "lean_fragment": "a : Fin n → ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ b $",
+      "id": "target",
+      "lean_fragment": "b : ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0-1",
+      "id": "select",
+      "lean_fragment": "I : Finset (Fin x.n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_{i}x_{i} = b",
+      "id": "sum",
+      "lean_fragment": "(∑ i ∈ I, x.a i) = x.b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "worst-case",
+      "id": "worst",
+      "lean_fragment": "∀ x : Input36311",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2^{n/3}",
+      "id": "time",
+      "lean_fragment": "2 ^ (x.n / 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-16f3dea63a0573b91417fc5e0e0da72b4b9192e4",
+  "reading": {
+    "en": {
+      "contribution": "Does the one-third exponent suffice on every input, even with repeated subset sums?",
+      "credit": "Richard J. Lipton asked for the one-third exponent. His May 2010 reply distinguishes random inputs from the worst case. We use bit complexity with polynomial overhead in the input length. The comments cite a heuristic for random instances and a polynomial-space algorithm with pseudopolynomial running time. Neither gives the requested worst-case bound.",
+      "motivation": "Searching one third of the labels leaves a second search over twice as many. The time target must cover both searches.",
+      "statement": "For $n$ signed binary integers $a_1,\\ldots,a_n$ and a signed binary target $b$, is there a deterministic algorithm deciding whether $\\sum_{i\\in I}a_i=b$ for some index set $I$ in worst-case time $O(2^{n/3}\\operatorname{poly}(L))$?",
+      "title": "A one-third exponent for exact Subset Sum"
+    },
+    "zh": {
+      "contribution": "即使多个子集可以有相同的和，三分之一指数是否仍对所有输入都够用？",
+      "credit": "Richard J. Lipton 提出三分之一指数问题。他在 2010 年 5 月的回复中区分了随机输入和最坏情况。这里采用位复杂度，另计输入位长的多项式因子。 评论中的两项结果分别依赖随机实例上的启发式假设和随目标数值增长的伪多项式时间，均未给出所求的最坏时间界。",
+      "motivation": "枚举三分之一的下标后，余下的下标还有两倍之多。总时间界须包含两部分工作。",
+      "statement": "给定 $n$ 个带符号二进制整数和目标整数 $b$，能否用确定性算法在最坏时间 $O(2^{n/3}\\operatorname{poly}(L))$ 内判定是否有下标集 $I$ 使 $\\sum_{i\\in I}a_i=b$？",
+      "title": "精确子集和问题的三分之一指数时间界"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-082619-7D8E-LiptonOneThirdExponentForSubsetSum",
+  "review_scope": {
+    "boundary_cases": "The empty subset is allowed. For an empty list the answer is yes exactly at target zero. Equal values at different indices are separate choices.",
+    "correspondence": {
+      "conclusion": "The machine halts within the given number of steps and outputs exactly the truth value of the subset sum predicate. Rounding the exponent down changes time by a factor below two.",
+      "correspondence": "The worst-case requirement includes all signed targets. It rules out relying on random input, injectivity of the subset sum map or a promise about the number of solutions.",
+      "definitions": "Write the target first, then the entries. Each field starts with the sign, continues with magnitude bits and ends with a separator. Count all symbols for the polynomial overhead. A finite index set represents exactly the bits that equal one. A tape can be simulated by two stacks, one on each side of the head. Each stack can be stored on its own tape. Each fixed program step has bounded cost in these simulations. Clearing work stacks takes at most linear time in the total number of symbols read or written.",
+      "hypotheses": "A single deterministic machine and two constants are chosen before the inputs. Exponential dependence is measured in the number of entries.",
+      "reviewer": "site-review-5ydFg0czFpZuDIu-ovUK7tDEXYDDCX_godmwAaoE7tA",
+      "scope": "The inventory covers the authored Garden entry through the bibliography. Reader comments are separate discussions of other algorithmic guarantees. Comments 6773 and 6774 (August 3 and 6, 2010) repeat the 0.311 announcement and suggest lowering that constant. Comment 6704 already warns of a heuristic. Bonnetain et al., page 2, give 0.337 for the Howgrave-Graham and Joux heuristic on random instances and 0.291 for Becker, Coron and Joux. Neither is a uniform worst-case guarantee. Lokshtanov and Nederlof, Theorem 4.4, give polynomial space with pseudopolynomial time depending on the numeric target. A target with one followed by twice the item count in binary zeros can be exponentially large even when its encoding is short. Bit complexity reading of the exponential rate. The page leaves the cost of arbitrarily long integers implicit. Total bit length controls the polynomial factor as in Salas, page one. For polynomial bit length in the item count this gives the conventional polynomial overhead in that count.",
+      "source_statement": "For $n$ signed binary integers $a_1,\\ldots,a_n$ and a signed binary target $b$, is there a deterministic algorithm deciding whether $\\sum_{i\\in I}a_i=b$ for some index set $I$ in worst-case time $O(2^{n/3}\\operatorname{poly}(L))$?"
+    },
+    "dependencies": "A fixed finite stack machine in Mathlib, finite subsets, signed binary integers and sums.",
+    "domains": "All finite lists of signed integers with one signed integer target. Both answers must be correct.",
+    "nonvacuity": "The one-entry list containing two has answer yes for target two and no for target one.",
+    "preparer": "site-publication-16f3dea63a0573b91417fc5e0e0da72b4b9192e4",
+    "reviewer": "site-review-5ydFg0czFpZuDIu-ovUK7tDEXYDDCX_godmwAaoE7tA",
+    "source_sha256": "23cc002dc6d3af31c90ebbd03a4d5f77249125d860d594153914b8da0ccd5cc9",
+    "target_digest": "6e61180a68868780826df2be11c648e0834c785d279067199ee3f03a96b2e3b5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Richard J. Lipton"
+    ],
+    "locator": "Open Problem Garden, node 36311, one-third exponent",
+    "path": "README.md",
+    "prior_credit": "Richard J. Lipton asked for the one-third exponent. His May 2010 reply distinguishes random inputs from the worst case. We use bit complexity with polynomial overhead in the input length. The comments cite a heuristic for random instances and a polynomial-space algorithm with pseudopolynomial running time. Neither gives the requested worst-case bound.",
+    "revision": "16f3dea63a0573b91417fc5e0e0da72b4b9192e4",
+    "sha256": "23cc002dc6d3af31c90ebbd03a4d5f77249125d860d594153914b8da0ccd5cc9"
+  },
+  "source_digest": "23cc002dc6d3af31c90ebbd03a4d5f77249125d860d594153914b8da0ccd5cc9",
+  "sources": {
+    "README.md": {
+      "sha256": "23cc002dc6d3af31c90ebbd03a4d5f77249125d860d594153914b8da0ccd5cc9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Computability.TuringMachine.Computable\nimport Mathlib.Data.Nat.Bits\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\nstructure Input36311 where\n  n : ℕ\n  a : Fin n → ℤ\n  b : ℤ\n\ndef encode36311 (x : Input36311) : List (Option Bool) :=\n  (x.b :: List.ofFn x.a).flatMap fun z =>\n    some (decide (z < 0)) :: (z.natAbs.bits.map some ++ [none])\n\ndef hit36311 (x : Input36311) : Prop :=\n  ∃ I : Finset (Fin x.n), (∑ i ∈ I, x.a i) = x.b\n\ndef wishpool_target_prop : Prop :=\n  ∃ (M : Turing.TM2ComputableAux (Option Bool) Bool) (C d : ℕ),\n    ∀ x : Input36311, ∃ (t : ℕ) (y : Bool),\n      (y = true ↔ hit36311 x) ∧\n      Nonempty (Turing.TM2OutputsInTime M.tm\n        ((encode36311 x).map M.inputAlphabet.invFun)\n        (some [M.outputAlphabet.invFun y]) t) ∧\n      t ≤ C * ((encode36311 x).length + 1) ^ d * 2 ^ (x.n / 3)",
+    "state": "preparing",
+    "target_digest": "6e61180a68868780826df2be11c648e0834c785d279067199ee3f03a96b2e3b5"
+  },
+  "target_id": "proposition"
+}
