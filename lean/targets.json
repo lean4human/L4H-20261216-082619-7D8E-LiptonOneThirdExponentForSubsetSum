@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "6e61180a68868780826df2be11c648e0834c785d279067199ee3f03a96b2e3b5",
-      "source": {
-        "revision": "16f3dea63a0573b91417fc5e0e0da72b4b9192e4",
-        "path": "README.md",
-        "sha256": "23cc002dc6d3af31c90ebbd03a4d5f77249125d860d594153914b8da0ccd5cc9",
-        "authors": [
-          "Richard J. Lipton"
-        ],
-        "locator": "Open Problem Garden, node 36311, one-third exponent",
-        "prior_credit": "Richard J. Lipton asked for the one-third exponent. His May 2010 reply distinguishes random inputs from the worst case. We use bit complexity with polynomial overhead in the input length. The comments cite a heuristic for random instances and a polynomial-space algorithm with pseudopolynomial running time. Neither gives the requested worst-case bound."
-      },
       "reading": {
         "en": {
           "statement": "For $n$ signed binary integers $a_1,\\ldots,a_n$ and a signed binary target $b$, is there a deterministic algorithm deciding whether $\\sum_{i\\in I}a_i=b$ for some index set $I$ in worst-case time $O(2^{n/3}\\operatorname{poly}(L))$?",
@@ -35,7 +23,43 @@
           "title": "精确子集和问题的三分之一指数时间界",
           "value": "即使多个子集可以有相同的和，三分之一指数是否仍对所有输入都够用？"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The empty subset is allowed. For an empty list the answer is yes exactly at target zero. Equal values at different indices are separate choices.",
+        "correspondence": {
+          "conclusion": "The machine halts within the given number of steps and outputs exactly the truth value of the subset sum predicate. Rounding the exponent down changes time by a factor below two.",
+          "correspondence": "The worst-case requirement includes all signed targets. It rules out relying on random input, injectivity of the subset sum map or a promise about the number of solutions.",
+          "definitions": "Write the target first, then the entries. Each field starts with the sign, continues with magnitude bits and ends with a separator. Count all symbols for the polynomial overhead. A finite index set represents exactly the bits that equal one. A tape can be simulated by two stacks, one on each side of the head. Each stack can be stored on its own tape. Each fixed program step has bounded cost in these simulations. Clearing work stacks takes at most linear time in the total number of symbols read or written.",
+          "hypotheses": "A single deterministic machine and two constants are chosen before the inputs. Exponential dependence is measured in the number of entries.",
+          "reviewer": "site-review-5ydFg0czFpZuDIu-ovUK7tDEXYDDCX_godmwAaoE7tA",
+          "scope": "The inventory covers the authored Garden entry through the bibliography. Reader comments are separate discussions of other algorithmic guarantees. Comments 6773 and 6774 (August 3 and 6, 2010) repeat the 0.311 announcement and suggest lowering that constant. Comment 6704 already warns of a heuristic. Bonnetain et al., page 2, give 0.337 for the Howgrave-Graham and Joux heuristic on random instances and 0.291 for Becker, Coron and Joux. Neither is a uniform worst-case guarantee. Lokshtanov and Nederlof, Theorem 4.4, give polynomial space with pseudopolynomial time depending on the numeric target. A target with one followed by twice the item count in binary zeros can be exponentially large even when its encoding is short. Bit complexity reading of the exponential rate. The page leaves the cost of arbitrarily long integers implicit. Total bit length controls the polynomial factor as in Salas, page one. For polynomial bit length in the item count this gives the conventional polynomial overhead in that count.",
+          "source_statement": "For $n$ signed binary integers $a_1,\\ldots,a_n$ and a signed binary target $b$, is there a deterministic algorithm deciding whether $\\sum_{i\\in I}a_i=b$ for some index set $I$ in worst-case time $O(2^{n/3}\\operatorname{poly}(L))$?"
+        },
+        "dependencies": "A fixed finite stack machine in Mathlib, finite subsets, signed binary integers and sums.",
+        "domains": "All finite lists of signed integers with one signed integer target. Both answers must be correct.",
+        "evidence": {
+          "audit_sha256": "2eadd38ea6faffb97a63a381612489df4efe60b39a8e4bdfd561767342a01980",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aa6c349bc200206999dd3c6f64bf9b7d29f35779e8a8871a0fe794122b3c9805"
+        },
+        "nonvacuity": "The one-entry list containing two has answer yes for target two and no for target one.",
+        "preparer": "site-publication-16f3dea63a0573b91417fc5e0e0da72b4b9192e4",
+        "reviewer": "site-review-5ydFg0czFpZuDIu-ovUK7tDEXYDDCX_godmwAaoE7tA",
+        "source_sha256": "23cc002dc6d3af31c90ebbd03a4d5f77249125d860d594153914b8da0ccd5cc9",
+        "target_digest": "6e61180a68868780826df2be11c648e0834c785d279067199ee3f03a96b2e3b5"
+      },
+      "source": {
+        "authors": [
+          "Richard J. Lipton"
+        ],
+        "locator": "Open Problem Garden, node 36311, one-third exponent",
+        "path": "README.md",
+        "prior_credit": "Richard J. Lipton asked for the one-third exponent. His May 2010 reply distinguishes random inputs from the worst case. We use bit complexity with polynomial overhead in the input length. The comments cite a heuristic for random instances and a polynomial-space algorithm with pseudopolynomial running time. Neither gives the requested worst-case bound.",
+        "revision": "16f3dea63a0573b91417fc5e0e0da72b4b9192e4",
+        "sha256": "23cc002dc6d3af31c90ebbd03a4d5f77249125d860d594153914b8da0ccd5cc9"
+      },
+      "state": "ready",
+      "target_digest": "6e61180a68868780826df2be11c648e0834c785d279067199ee3f03a96b2e3b5"
     }
   }
 }
